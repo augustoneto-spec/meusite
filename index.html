@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados e Estatísticas do Brasil - IBGE</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #009c3b;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Panorama Brasil: Dados & Curiosidades</h1>
+        <p>Estatísticas visuais baseadas em indicadores nacionais e dados do IBGE</p>
+    </header>
+
+    <div class="container">
+        <!-- Gráfico 1: População por Região -->
+        <div class="card">
+            <h2>Distribuição Populacional por Região (%)</h2>
+            <canvas id="chartRegioes"></canvas>
+        </div>
+
+        <!-- Gráfico 2: Evolução da População -->
+        <div class="card">
+            <h2>Crescimento Populacional (Milhões)</h2>
+            <canvas id="chartEvolucao"></canvas>
+        </div>
+
+        <!-- Gráfico 3: Acesso à Internet -->
+        <div class="card">
+            <h2>Acesso à Internet nos Domicílios (%)</h2>
+            <canvas id="chartInternet"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Configuração: População por Região
+        const ctxRegioes = document.getElementById('chartRegioes').getContext('2d');
+        new Chart(ctxRegioes, {
+            type: 'pie',
+            data: {
+                labels: ['Sudeste', 'Nordeste', 'Sul', 'Norte', 'Centro-Oeste'],
+                datasets: [{
+                    data: [41.8, 26.9, 14.3, 8.8, 8.2],
+                    backgroundColor: ['#009c3b', '#ffdf00', '#002776', '#ff6b6b', '#4ecdc4']
+                }]
+            }
+        });
+
+        // Configuração: Evolução da População (Censos IBGE)
+        const ctxEvolucao = document.getElementById('chartEvolucao').getContext('2d');
+        new Chart(ctxEvolucao, {
+            type: 'line',
+            data: {
+                labels: ['1970', '1980', '1991', '2000', '2010', '2022'],
+                datasets: [{
+                    label: 'Habitantes (em milhões)',
+                    data: [93.1, 119.0, 146.8, 169.8, 190.7, 203.1],
+                    borderColor: '#002776',
+                    backgroundColor: 'rgba(0, 39, 118, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            }
+        });
+
+        // Configuração: Acesso à Internet
+        const ctxInternet = document.getElementById('chartInternet').getContext('2d');
+        new Chart(ctxInternet, {
+            type: 'bar',
+            data: {
+                labels: ['Urbana', 'Rural'],
+                datasets: [{
+                    label: 'Com acesso (%)',
+                    data: [92.5, 74.7],
+                    backgroundColor: ['#009c3b', '#ffdf00']
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
