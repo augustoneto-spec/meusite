@@ -153,3 +153,53 @@
     <h2>Uso de Redes Sociais no Brasil (%)</h2>
     <canvas id="chartRedes"></canvas>
 </div>
+// Cole este trecho dentro da sua tag <script> existente
+
+// Configuração: Matriz Elétrica (Gráfico de Rosca)
+const ctxEnergia = document.getElementById('chartEnergia').getContext('2d');
+new Chart(ctxEnergia, {
+    type: 'doughnut',
+    data: {
+        labels: ['Hídrica', 'Eólica', 'Biomassa', 'Solar', 'Térmica/Fósseis', 'Nuclear'],
+        datasets: [{
+            data: [60, 13, 9, 7, 9, 2],
+            backgroundColor: ['#002776', '#4ecdc4', '#009c3b', '#ffdf00', '#ff6b6b', '#95a5a6']
+        }]
+    }
+});
+
+// Configuração: Estados Mais Populosos (Barra Horizontal)
+const ctxEstados = document.getElementById('chartEstados').getContext('2d');
+new Chart(ctxEstados, {
+    type: 'bar',
+    data: {
+        labels: ['São Paulo', 'Minas Gerais', 'Rio de Janeiro', 'Bahia', 'Paraná'],
+        datasets: [{
+            label: 'Habitantes (em milhões)',
+            data: [44.4, 20.5, 16.0, 14.1, 11.4],
+            backgroundColor: '#009c3b'
+        }]
+    },
+    options: {
+        indexAxis: 'y' // Transforma em gráfico horizontal
+    }
+});
+
+// Configuração: Redes Sociais (Gráfico de Coluna)
+const ctxRedes = document.getElementById('chartRedes').getContext('2d');
+new Chart(ctxRedes, {
+    type: 'bar',
+    data: {
+        labels: ['WhatsApp', 'Instagram', 'YouTube', 'TikTok', 'Facebook'],
+        datasets: [{
+            label: '% de Penetração entre Usuários',
+            data: [93, 86, 80, 65, 62],
+            backgroundColor: '#002776'
+        }]
+    },
+    options: {
+        scales: {
+            y: { beginAtZero: true, max: 100 }
+        }
+    }
+});
