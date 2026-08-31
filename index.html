@@ -24,4 +24,228 @@
         }
 
         body {
-            font
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Brasil em Dados & Estatísticas</h1>
+        <p>Painel com dados sobre demografia, infraestrutura, matriz energética e tecnologia no Brasil com base no IBGE e fontes públicas.</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Distribuição Populacional por Região (%)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartRegioes"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Crescimento Populacional (Milhões)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartEvolucao"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Acesso à Internet nos Domicílios (%)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartInternet"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Matriz Elétrica Brasileira (%)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartEnergia"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Estados Mais Populosos (Milhões de Hab.)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartEstados"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Penetração de Redes Sociais (%)</h2>
+            <div class="chart-wrapper">
+                <canvas id="chartRedes"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Projeto pronto para GitHub Pages • Dados IBGE & Indicadores Nacionais</p>
+    </footer>
+
+    <script>
+        // Configuração visual padrão do Chart.js para o tema escuro
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = '#334155';
+
+        // 1. População por Região
+        new Chart(document.getElementById('chartRegioes'), {
+            type: 'pie',
+            data: {
+                labels: ['Sudeste', 'Nordeste', 'Sul', 'Norte', 'Centro-Oeste'],
+                datasets: [{
+                    data: [41.8, 26.9, 14.3, 8.8, 8.2],
+                    backgroundColor: ['#10b981', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 2. Evolução da População (Censos IBGE)
+        new Chart(document.getElementById('chartEvolucao'), {
+            type: 'line',
+            data: {
+                labels: ['1970', '1980', '1991', '2000', '2010', '2022'],
+                datasets: [{
+                    label: 'Habitantes (em milhões)',
+                    data: [93.1, 119.0, 146.8, 169.8, 190.7, 203.1],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 3. Acesso à Internet
+        new Chart(document.getElementById('chartInternet'), {
+            type: 'bar',
+            data: {
+                labels: ['Urbana', 'Rural'],
+                datasets: [{
+                    label: '% de Domicílios Conectados',
+                    data: [92.5, 74.7],
+                    backgroundColor: ['#10b981', '#f59e0b']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 4. Matriz Elétrica
+        new Chart(document.getElementById('chartEnergia'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Hídrica', 'Eólica', 'Biomassa', 'Solar', 'Térmica/Fósseis', 'Nuclear'],
+                datasets: [{
+                    data: [60, 13, 9, 7, 9, 2],
+                    backgroundColor: ['#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#64748b']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 5. Estados Mais Populosos
+        new Chart(document.getElementById('chartEstados'), {
+            type: 'bar',
+            data: {
+                labels: ['São Paulo', 'Minas Gerais', 'Rio de Janeiro', 'Bahia', 'Paraná'],
+                datasets: [{
+                    label: 'População (em milhões)',
+                    data: [44.4, 20.5, 16.0, 14.1, 11.4],
+                    backgroundColor: '#10b981'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // 6. Uso de Redes Sociais
+        new Chart(document.getElementById('chartRedes'), {
+            type: 'bar',
+            data: {
+                labels: ['WhatsApp', 'Instagram', 'YouTube', 'TikTok', 'Facebook'],
+                datasets: [{
+                    label: '% de Uso entre Usuários',
+                    data: [93, 86, 80, 65, 62],
+                    backgroundColor: '#8b5cf6'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, max: 100 } }
+            }
+        });
+    </script>
+
+</body>
+</html>
